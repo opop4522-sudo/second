@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>4x4 사진 업로드</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    padding: 20px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .photo-card {
+    background: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  /* 폴라로이드 스타일 */
+  .polaroid {
+    background: #fff;
+    padding: 10px 10px 25px 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .black {
+    background: #000;
+    color: #fff;
+  }
+
+  .photo-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  select, input[type="file"], input[type="text"] {
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .caption {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<h2>📸 4×4 사진 업로드</h2>
+
+<div class="grid">
+  <!-- 16개 카드 생성 -->
+  <script>
+    for (let i = 0; i < 16; i++) {
+      document.write(`
+        <div class="photo-card polaroid" id="card-${i}">
+          <div class="photo-frame">
+            <img id="img-${i}" />
+          </div>
+
+          <input type="file" accept="image/*"
+            onchange="loadImage(event, ${i})" />
+
+          <select onchange="changeStyle(${i}, this.value)">
+            <option value="polaroid">폴라로이드</option>
+            <option value="default">기본</option>
+            <option value="black">블랙</option>
+          </select>
+
+          <input type="text" placeholder="텍스트 입력"
+            oninput="updateText(${i}, this.value)" />
+
+          <div class="caption" id="text-${i}"></div>
+        </div>
+      `);
+    }
+  </script>
+</div>
+
+<script>
+  function loadImage(event, index) {
+    const img = document.getElementById(`img-${index}`);
+    img.src = URL.createObjectURL(event.target.files[0]);
+  }
+
+  function changeStyle(index, style) {
+    const card = document.getElementById(`card-${index}`);
+    card.className = 'photo-card';
+
+    if (style === 'polaroid') card.classList.add('polaroid');
+    if (style === 'black') card.classList.add('black');
+  }
+
+  function updateText(index, text) {
+    document.getElementById(`text-${index}`).innerText = text;
+  }
+</script>
+
+</body>
+</html>
